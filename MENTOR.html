@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentor de Carreira com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #161a2f;
+      --accent: #6c8cff;
+      --accent-2: #22d3ee;
+      --text: #e7e9f8;
+      --muted: #a8b0d6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #16203f 0%, #0f1220 50%, #0b0e19 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 32px 20px 12px;
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+    .brand .logo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 20px rgba(108,140,255,0.35);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero {
+      padding: 26px 26px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+    .motivation {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(108,140,255,0.10);
+      border: 1px solid rgba(108,140,255,0.25);
+      color: #dfe6ff;
+      font-weight: 600;
+    }
+    .motivation .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(108,140,255,0.7);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .form {
+      padding: 20px 26px 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .section-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #dbe0ff;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+
+    .group {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #12152a;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(108,140,255,0.15);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      color: #cdd3f7;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease-in-out;
+    }
+    .tag:hover { border-style: solid; }
+    .tag.active {
+      background: linear-gradient(135deg, rgba(108,140,255,0.25), rgba(34,211,238,0.20));
+      border-color: rgba(108,140,255,0.55);
+      color: #eaf0ff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #101326;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover {
+      border-color: rgba(108,140,255,0.55);
+      box-shadow: 0 8px 20px rgba(108,140,255,0.25);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #0b0f1f;
+      box-shadow: 0 14px 30px rgba(108,140,255,0.35);
+    }
+    .btn.ghost { background: transparent; border-style: dashed; color: #cfd6ff; }
+
+    .results {
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: #dbe0ff;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.035);
+    }
+    .area-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: #12152a;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      gap: 12px;
+    }
+    .area-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .path-list, .course-list {
+      display: grid;
+      gap: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(34,211,238,0.12);
+      color: #d7fcff;
+      border: 1px solid rgba(34,211,238,0.35);
+      font-size: 0.9rem;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .small {
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      Mentor de Carreira com IA
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card hero">
+      <h1>Descubra sua melhor trilha na tecnologia</h1>
+      <p>Converse com o mentor, compartilhe seus interesses e receba recomendações de áreas e trilhas de estudo sob medida para você.</p>
+      <div class="motivation" id="motivation">
+        <span class="dot"></span>
+        <span id="motivationText">Pequenos passos diários constroem grandes carreiras.</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Painel de entrada -->
+      <div class="card form">
+        <div class="section-title">Seu foco e preferências</div>
+
+        <div class="group">
+          <label for="goal">Objetivo principal</label>
+          <select id="goal" class="input">
+            <option value="">Selecione...</option>
+            <option value="primeiro-emprego">Conseguir o primeiro emprego</option>
+            <option value="transicao">Fazer transição de carreira</option>
+            <option value="crescimento">Crescer na área atual</option>
+            <option value="freelancer">Atuar como freelancer</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>Interesses</label>
+          <div class="tags" id="interestTags">
+            <span class="tag">Frontend</span>
+            <span class="tag">Backend</span>
+            <span class="tag">Dados</span>
+            <span class="tag">IA / ML</span>
+            <span class="tag">Cloud / DevOps</span>
+            <span class="tag">Mobile</span>
+            <span class="tag">Segurança</span>
+            <span class="tag">UX / Produto</span>
+            <span class="tag">QA / Testes</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="skills">Habilidades atuais (separe por vírgula)</label>
+          <input id="skills" class="input" placeholder="ex.: lógica de programação, HTML, Excel, Python" />
+        </div>
+
+        <div class="group">
+          <label for="style">Estilo de aprendizado preferido</label>
+          <select id="style" class="input">
+            <option value="">Selecione...</option>
+            <option value="pratico">Mão na massa / projetos</option>
+            <option value="teorico">Teórico e estruturado</option>
+            <option value="mistura">Mistura equilibrada</option>
+            <option value="video">Aulas em vídeo</option>
+            <option value="texto">Leitura / documentação</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label for="time">Tempo disponível por semana</label>
+          <select id="time" class="input">
+            <option value="">Selecione...</option>
+            <option value="baixo">3–5 horas</option>
+            <option value="medio">6–10 horas</option>
+            <option value="alto">11–15 horas</option>
+            <option value="intenso">16+ horas</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label for="bio">Conte um pouco sobre você</label>
+          <textarea id="bio" rows="3" class="input" placeholder="ex.: área atual, o que te motiva, desafios..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="analyzeBtn">Gerar recomendações</button>
+          <button class="btn ghost" id="resetBtn">Limpar</button>
+        </div>
+        <span class="small muted">Dica: selecione 2–3 interesses para recomendações mais precisas.</span>
+      </div>
+
+      <!-- Painel de resultados -->
+      <div class="card results">
+        <div class="section-title">Recomendações personalizadas</div>
+
+        <div id="summary" class="pill" style="display:none;"></div>
+
+        <div id="areas"></div>
+
+        <div style="margin-top:8px;">
+          <div class="section-title">Cursos e recursos sugeridos</div>
+          <div id="courses" class="course-list"></div>
+          <span class="small muted">Observação: combine cursos com prática em projetos para consolidar o aprendizado.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="small">Você é capaz. Foque no processo e celebre cada avanço.</div>
+  </footer>
+
+  <script>
+    // Frases motivacionais rotativas
+    const MOTIVATIONAL_LINES = [
+      "Pequenos passos diários constroem grandes carreiras.",
+      "Disciplina vence motivação quando o dia está difícil.",
+      "Aprender é uma maratona: ritmo constante supera velocidade.",
+      "Seu futuro é a soma das habilidades que você pratica hoje.",
+      "Progresso > Perfeição. Itere, ajuste, avance."
+    ];
+    let motIndex = 0;
+    setInterval(() => {
+      motIndex = (motIndex + 1) % MOTIVATIONAL_LINES.length;
+      document.getElementById("motivationText").textContent = MOTIVATIONAL_LINES[motIndex];
+    }, 5000);
+
+    // Interatividade das tags
+    const interestTags = document.getElementById("interestTags");
+    interestTags.addEventListener("click", (e) => {
+      if (e.target.classList.contains("tag")) {
+        e.target.classList.toggle("active");
+      }
+    });
+
+    // Base de conhecimento simples (heurística local)
+    const KNOWLEDGE = {
+      "Frontend": {
+        fitSkills: ["HTML", "CSS", "JavaScript", "UI", "UX", "React", "Vue", "Angular"],
+        studyPath: [
+          "Fundamentos da Web: HTML semântico, CSS moderno (Flexbox, Grid), acessibilidade",
+          "JavaScript moderno: ES6+, DOM, fetch, módulos",
+          "Framework: React ou Vue (componentização, estado, roteamento)",
+          "Ferramentas: Vite/Webpack, TypeScript, testes (Jest/RTL)",
+          "Performance e acessibilidade: Lighthouse, Core Web Vitals"
+        ],
+        roles: ["Desenvolvedor(a) Frontend", "UI Engineer", "Web Designer técnico"]
+      },
+      "Backend": {
+        fitSkills: ["Node.js", "Java", "Python", "APIs", "Banco de dados", "SQL", "C#", "Go"],
+        studyPath: [
+          "Lógica e estruturas de dados",
+          "APIs REST/GraphQL com Node/Java/Python",
+          "Banco de dados: SQL (PostgreSQL) e NoSQL (MongoDB)",
+          "Autenticação, autorização e segurança básica",
+          "Testes, observabilidade e escalabilidade"
+        ],
+        roles: ["Desenvolvedor(a) Backend", "Engenheiro(a) de Software", "Arquiteto(a) de Sistemas"]
+      },
+      "Dados": {
+        fitSkills: ["Python", "SQL", "Excel", "BI", "Estatística", "R"],
+        studyPath: [
+          "Análise exploratória e estatística básica",
+          "SQL para manipulação de dados",
+          "Python para data analysis (Pandas, NumPy)",
+          "Visualização e BI (Power BI/Looker/Metabase)",
+          "Storytelling com dados e métricas de negócio"
+        ],
+        roles: ["Analista de Dados", "BI Analyst", "Data Analyst"]
+      },
+      "IA / ML": {
+        fitSkills: ["Python", "Estatística", "Álgebra linear", "Modelagem", "Deep Learning"],
+        studyPath: [
+          "Fundamentos de ML: supervisão, validação, métricas",
+          "Manipulação de dados (Pandas) e pipelines",
+          "Modelos clássicos (scikit-learn)",
+          "Redes neurais e DL (PyTorch/TensorFlow)",
+          "Produção: experimentos, rastreio e deploy de modelos"
+        ],
+        roles: ["Cientista de Dados", "ML Engineer", "Pesquisador(a) Aplicado(a)"]
+      },
+      "Cloud / DevOps": {
+        fitSkills: ["Linux", "Docker", "CI/CD", "AWS", "Azure", "GCP", "Networking"],
+        studyPath: [
+          "Fundamentos de sistemas e redes (Linux, TCP/IP)",
+          "Containers e imagens (Docker), compose",
+          "Orquestração (Kubernetes) e observabilidade",
+          "CI/CD com GitHub Actions/GitLab CI",
+          "Infra como código (Terraform) e boas práticas de nuvem"
+        ],
+        roles: ["DevOps Engineer", "Cloud Engineer", "SRE (Site Reliability)"]
+      },
+      "Mobile": {
+        fitSkills: ["JavaScript", "Kotlin", "Swift", "React Native", "Flutter"],
+        studyPath: [
+          "Fundamentos mobile (ciclos de vida, UI)",
+          "React Native ou Flutter (componentes, navegação)",
+          "Integrações nativas e performance",
+          "Publicação e automação (Play/App Store)",
+          "Testes e monitoramento"
+        ],
+        roles: ["Desenvolvedor(a) Mobile", "App Engineer"]
+      },
+      "Segurança": {
+        fitSkills: ["Redes", "Linux", "OWASP", "Análise de vulnerabilidades", "SIEM"],
+        studyPath: [
+          "Fundamentos de segurança e criptografia",
+          "OWASP Top 10 e hardening",
+          "Pentest básico e ferramenta de análise",
+          "Monitoramento e resposta a incidentes",
+          "Compliance e cultura de segurança"
+        ],
+        roles: ["Analista de Segurança", "Pentester", "SecOps"]
+      },
+      "UX / Produto": {
+        fitSkills: ["UI", "Pesquisa", "Prototipação", "Figma", "Produto"],
+        studyPath: [
+          "Princípios de UX e heurísticas",
+          "Pesquisa com usuários e síntese",
+          "Design de interface (Figma) e protótipos",
+          "Métricas de produto e experimentação",
+          "Colaboração com engenharia e descoberta contínua"
+        ],
+        roles: ["UX Designer", "Product Designer", "PM de Produto Técnico"]
+      },
+      "QA / Testes": {
+        fitSkills: ["Testes", "Automação", "Cypress", "Selenium", "JavaScript", "Java"],
+        studyPath: [
+          "Fundamentos de qualidade e estratégia de testes",
+          "Testes unitários e integração",
+          "Automação web (Cypress/Selenium)",
+          "Relatórios, cobertura e CI",
+          "Testes de performance e segurança"
+        ],
+        roles: ["QA Engineer", "Analista de Testes", "SDET"]
+      }
+    };
+
+    const COURSE_POOL = {
+      "Frontend": [
+        { name: "HTML & CSS Moderno", type: "inicial", link: "#" },
+        { name: "JavaScript ES6 na Prática", type: "intermediário", link: "#" },
+        { name: "React: Componentes e Estado", type: "intermediário", link: "#" },
+        { name: "Acessibilidade Web Essentials", type: "curto", link: "#" }
+      ],
+      "Backend": [
+        { name: "APIs REST com Node.js", type: "intermediário", link: "#" },
+        { name: "Banco de Dados com PostgreSQL", type: "inicial", link: "#" },
+        { name: "Autenticação e Segurança", type: "curto", link: "#" }
+      ],
+      "Dados": [
+        { name: "SQL para Análise de Dados", type: "inicial", link: "#" },
+        { name: "Python com Pandas", type: "intermediário", link: "#" },
+        { name: "Power BI: Dashboards", type: "inicial", link: "#" }
+      ],
+      "IA / ML": [
+        { name: "Fundamentos de Machine Learning", type: "inicial", link: "#" },
+        { name: "Modelos com scikit-learn", type: "intermediário", link: "#" },
+        { name: "Redes Neurais com PyTorch", type: "intermediário", link: "#" }
+      ],
+      "Cloud / DevOps": [
+        { name: "Docker do Zero", type: "inicial", link: "#" },
+        { name: "Kubernetes Essencial", type: "intermediário", link: "#" },
+        { name: "CI/CD com GitHub Actions", type: "curto", link: "#" }
+      ],
+      "Mobile": [
+        { name: "React Native Básico", type: "inicial", link: "#" },
+        { name: "Flutter na Prática", type: "intermediário", link: "#" },
+        { name: "Publicação de Apps", type: "curto", link: "#" }
+      ],
+      "Segurança": [
+        { name: "OWASP Top 10", type: "inicial", link: "#" },
+        { name: "Pentest Básico", type: "intermediário", link: "#" },
+        { name: "SIEM e Resposta a Incidentes", type: "intermediário", link: "#" }
+      ],
+      "UX / Produto": [
+        { name: "Princípios de UX", type: "inicial", link: "#" },
+        { name: "Prototipação no Figma", type: "intermediário", link: "#" },
+        { name: "Métricas de Produto", type: "curto", link: "#" }
+      ],
+      "QA / Testes": [
+        { name: "Estratégia de Testes", type: "inicial", link: "#" },
+        { name: "Automação com Cypress", type: "intermediário", link: "#" },
+        { name: "Testes de Performance", type: "curto", link: "#" }
+      ]
+    };
+
+    // Utilidades
+    const byId = (id) => document.getElementById(id);
+    const normalizeList = (s) => (s || "")
+      .split(",")
+      .map(v => v.trim())
+      .filter(Boolean)
+      .map(v => v.toLowerCase());
+
+    // Heurística de recomendação
+    function recommend({ goal, interests, skills, style, time }) {
+      // Score por área considerando interesses explícitos + match de habilidades
+      const scores = {};
+      Object.keys(KNOWLEDGE).forEach(area => {
+        const base = interests.includes(area) ? 3 : 0;
+        const fit = (KNOWLEDGE[area].fitSkills || [])
+          .map(v => v.toLowerCase())
+          .reduce((acc, skill) => acc + (skills.includes(skill) ? 1 : 0), 0);
+        // ajuste pelo tempo e estilo
+        const timeWeight = { baixo: 0.8, medio: 1.0, alto: 1.1, intenso: 1.2 }[time] || 0.9;
+        const styleBoost = style === "pratico" ? 1.1 : style === "teorico" ? 1.0 : 1.05;
+        scores[area] = (base * 2 + fit) * timeWeight * styleBoost;
+      });
+
+      // Top 3 áreas
+      const topAreas = Object.entries(scores)
+        .sort((a,b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([area]) => area);
+
+      // Monta trilhas
+      const tracks = topAreas.map(area => ({
+        area,
+        roles: KNOWLEDGE[area].roles,
+        path: tailorPath(KNOWLEDGE[area].studyPath, goal, time),
+        courses: tailorCourses(area, goal, style, time)
+      }));
+
+      return { topAreas, tracks };
+    }
+
+    function tailorPath(basePath, goal, time) {
+      const intensity = time === "baixo" ? "leve"
+                      : time === "medio" ? "equilibrado"
+                      : time === "alto" ? "robusto"
+                      : "intenso";
+      const extra = goal === "primeiro-emprego"
+        ? "Foque em portfólio e projetos públicos (GitHub)."
+        : goal === "transicao"
+        ? "Conecte experiências anteriores com exemplos práticos."
+        : goal === "crescimento"
+        ? "Aprofunde em arquitetura e boas práticas."
+        : goal === "freelancer"
+        ? "Inclua tópicos de escopo, proposta e negociação com clientes."
+        : "Ajuste seu ritmo e registre aprendizados.";
+      return [
+        ...basePath,
+        `Plano ${intensity}: distribua estudos em blocos e faça revisões semanais.`,
+        extra
+      ];
+    }
+
+    function tailorCourses(area, goal, style, time) {
+      const pool = COURSE_POOL[area] || [];
+      // Seleção simples baseada no objetivo/tempo/estilo
+      let selected = [...pool];
+
+      if (goal === "primeiro-emprego") {
+        selected.sort((a,b) => (a.type === "inicial" ? -1 : 1));
+      } else if (goal === "crescimento") {
+        selected.sort((a,b) => (a.type === "intermediário" ? -1 : 1));
+      }
+
+      if (time === "baixo") {
+        selected = selected.slice(0, 2);
+      } else {
+        selected = selected.slice(0, 3);
+      }
+
+      // anotação por estilo
+      return selected.map(c => ({
+        ...c,
+        note: style === "video"
+          ? "Priorize cursos com projetos guiados em vídeo."
+          : style === "texto"
+          ? "Combine com leitura de documentação oficial."
+          : style === "pratico"
+          ? "Execute mini-projetos ao final de cada módulo."
+          : "Equilibre teoria e prática."
+      }));
+    }
+
+    // Renderização
+    function renderSummary({ goal, interests, style, time }) {
+      const goalMap = {
+        "primeiro-emprego": "Primeiro emprego",
+        "transicao": "Transição de carreira",
+        "crescimento": "Crescimento na área",
+        "freelancer": "Freelancer"
+      };
+      const label = `Objetivo: ${goalMap[goal] || "—"} • Interesses: ${interests.join(", ") || "—"} • Estilo: ${style || "—"} • Tempo: ${time || "—"}`;
+      const el = byId("summary");
+      el.textContent = label;
+      el.style.display = "inline-flex";
+    }
+
+    function renderAreas(tracks) {
+      const container = byId("areas");
+      container.innerHTML = "";
+      tracks.forEach(t => {
+        const wrap = document.createElement("div");
+        wrap.className = "area-card";
+        const roles = t.roles.map(r => `<span class="chip">${r}</span>`).join(" ");
+        const pathItems = t.path.map(step => `<li>${step}</li>`).join("");
+        wrap.innerHTML = `
+          <h3>${t.area}</h3>
+          <div class="muted">Possíveis cargos:</div>
+          <div>${roles}</div>
+          <div class="muted">Trilha sugerida:</div>
+          <ul class="path-list">${pathItems}</ul>
+        `;
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderCourses(tracks) {
+      const container = byId("courses");
+      container.innerHTML = "";
+      tracks.forEach(t => {
+        const areaTitle = document.createElement("div");
+        areaTitle.className = "muted";
+        areaTitle.style.marginTop = "6px";
+        areaTitle.textContent = t.area;
+        container.appendChild(areaTitle);
+
+        t.courses.forEach(c => {
+          const row = document.createElement("div");
+          row.className = "area-card";
+          row.style.padding = "12px";
+          row.innerHTML = `
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+              <div>
+                <strong>${c.name}</strong>
+                <div class="small muted">Nível: ${c.type} • ${c.note}</div>
+              </div>
+              <a class="btn" href="${c.link}" target="_blank" rel="noopener">Ver curso</a>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      });
+    }
+
+    // Ações
+    byId("analyzeBtn").addEventListener("click", () => {
+      const goal = byId("goal").value;
+      const style = byId("style").value;
+      const time = byId("time").value;
+      const skills = normalizeList(byId("skills").value);
+      const interests = [...interestTags.querySelectorAll(".tag.active")].map(t => t.textContent);
+
+      if (!goal || interests.length === 0) {
+        alert("Selecione pelo menos um objetivo e 1–3 interesses.");
+        return;
+      }
+
+      renderSummary({ goal, interests, style, time });
+
+      const rec = recommend({ goal, interests, skills, style, time });
+      renderAreas(rec.tracks);
+      renderCourses(rec.tracks);
+
+      // Feedback positivo
+      byId("motivationText").textContent = "Excelente! Você tem um plano. Agora transforme intenção em ação.";
+    });
+
+    byId("resetBtn").addEventListener("click", () => {
+      ["goal","style","time","skills","bio"].forEach(id => byId(id).value = "");
+      interestTags.querySelectorAll(".tag.active").forEach(t => t.classList.remove("active"));
+      byId("summary").style.display = "none";
+      byId("areas").innerHTML = "";
+      byId("courses").innerHTML = "";
+      byId("motivationText").textContent = MOTIVATIONAL_LINES[0];
+    });
+  </script>
+</body>
+</html>
